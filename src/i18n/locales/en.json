@@ -1,0 +1,203 @@
+{
+  "common": {
+    "appName": "Template",
+    "days": {
+      "Monday": "Monday",
+      "Tuesday": "Tuesday",
+      "Wednesday": "Wednesday",
+      "Thursday": "Thursday",
+      "Friday": "Friday",
+      "Saturday": "Saturday",
+      "Sunday": "Sunday"
+    }
+  },
+  "landingPage": {
+    "nav": {
+      "login": "Log In",
+      "getStarted": "Get Started"
+    },
+    "hero": {
+      "title": "Welcome to Your Application",
+      "subtitle": "A modern, scalable React application template with authentication, dashboard, and internationalization built-in.",
+      "getStarted": "Get Started",
+      "login": "Log In"
+    },
+    "features": {
+      "title": "Key Features",
+      "subtitle": "Everything you need to build your next application",
+      "dashboard": {
+        "title": "Dashboard",
+        "description": "Comprehensive dashboard with analytics and insights"
+      },
+      "users": {
+        "title": "User Management",
+        "description": "Manage users, roles, and permissions with ease"
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Customize your application settings and preferences"
+      }
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "subtitle": "Join us today and start building your application",
+      "getStarted": "Get Started"
+    },
+    "footer": {
+      "tagline": "A modern React application template",
+      "copyright": "© 2025 Template. All rights reserved."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your account",
+      "description": "Enter your credentials to access your dashboard",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "loginButton": "Sign In",
+      "loggingIn": "Signing in...",
+      "error": "Invalid email or password",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign Up",
+      "backToHome": "Back to Home"
+    },
+    "register": {
+      "title": "Create Your Account",
+      "subtitle": "Start your journey today",
+      "description": "Join us and get started",
+      "name": "Full Name",
+      "namePlaceholder": "John Doe",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "registerButton": "Create Account",
+      "creatingAccount": "Creating account...",
+      "error": "Failed to create account. Please try again.",
+      "passwordMismatch": "Passwords do not match",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign In",
+      "termsText": "By creating an account, you agree to our",
+      "terms": "Terms of Service",
+      "and": "and",
+      "privacy": "Privacy Policy",
+      "backToHome": "Back to Home"
+    }
+  },
+  "dashboard": {
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome back",
+      "stats": {
+        "overview": "Overview",
+        "overviewDesc": "Your application overview",
+        "users": "Users",
+        "usersDesc": "Total users",
+        "analytics": "Analytics",
+        "analyticsDesc": "View analytics",
+        "settings": "Settings",
+        "settingsDesc": "Manage settings"
+      },
+      "gettingStarted": {
+        "title": "Getting Started",
+        "description": "Welcome to your dashboard",
+        "content": "This is a starter template. Customize this dashboard to fit your needs. Add your own components, charts, and features."
+      }
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "users": "Users",
+      "settings": "Settings",
+      "profile": "Profile",
+      "logout": "Logout"
+    },
+    "header": {
+      "menu": "Menu",
+      "notifications": "Notifications",
+      "profile": "Profile"
+    },
+    "footer": {
+      "copyright": "© 2025 Template. All rights reserved.",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "support": "Support"
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Manage team members and access",
+      "addButton": "Add User",
+      "empty": {
+        "title": "No users yet",
+        "description": "Get started by adding your first team member"
+      },
+      "card": {
+        "lastLogin": "Last login",
+        "activate": "Activate",
+        "deactivate": "Deactivate"
+      },
+      "roles": {
+        "PlatformAdmin": "Platform Admin",
+        "BusinessOwner": "Business Owner",
+        "Staff": "Staff"
+      },
+      "form": {
+        "createTitle": "Create New User",
+        "editTitle": "Edit User",
+        "createDescription": "Add a new team member",
+        "editDescription": "Update user details",
+        "fullName": "Full Name",
+        "email": "Email Address",
+        "invalidEmail": "Please enter a valid email address",
+        "password": "Password",
+        "passwordHelp": "Must be at least 8 characters",
+        "invalidPassword": "Password must be at least 8 characters",
+        "phoneNumber": "Phone Number",
+        "phoneHelp": "Optional. Must be in international format (e.g., +971585199392)",
+        "invalidPhone": "Please enter a valid phone number in international format (e.g., +971585199392)",
+        "role": "Role",
+        "activeUser": "Active User",
+        "cancel": "Cancel",
+        "create": "Create User",
+        "update": "Update User",
+        "creating": "Creating...",
+        "updating": "Updating...",
+        "createError": "Failed to create user. Please try again.",
+        "updateError": "Failed to update user. Please try again."
+      }
+    },
+    "userProfile": {
+      "title": "My Profile",
+      "subtitle": "Manage your personal information",
+      "overview": {
+        "title": "Profile Overview",
+        "lastLogin": "Last login",
+        "memberSince": "Member since"
+      },
+      "form": {
+        "title": "Personal Information",
+        "description": "Update your personal details",
+        "fullName": "Full Name",
+        "email": "Email Address",
+        "invalidEmail": "Please enter a valid email address",
+        "phoneNumber": "Phone Number",
+        "phoneHelp": "Optional. Must be in international format (e.g., +971585199392)",
+        "invalidPhone": "Please enter a valid phone number in international format (e.g., +971585199392)",
+        "role": "Role",
+        "roleHelp": "Contact your administrator to change your role",
+        "edit": "Edit Profile",
+        "cancel": "Cancel",
+        "save": "Save Changes",
+        "saving": "Saving...",
+        "updateError": "Failed to update profile. Please try again.",
+        "updateSuccess": "Profile updated successfully!"
+      }
+    }
+  }
+}
