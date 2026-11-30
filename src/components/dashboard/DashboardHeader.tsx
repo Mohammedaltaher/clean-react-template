@@ -74,7 +74,7 @@ export const DashboardHeader = ({ onMenuClick }: DashboardHeaderProps) => {
                 <User className="h-4 w-4" />
               </div>
               <span className="hidden text-sm font-medium text-[#1A237E] sm:block">
-                {user?.name || 'User'}
+                {user?.fullName || user?.name}
               </span>
             </button>
 
@@ -89,7 +89,7 @@ export const DashboardHeader = ({ onMenuClick }: DashboardHeaderProps) => {
                   className={`absolute ${isRtl ? 'left-0' : 'right-0'} top-12 z-50 w-48 rounded-lg border bg-white shadow-lg`}
                 >
                   <div className="border-b p-4">
-                    <p className="text-sm font-medium text-[#1A237E]">{user?.name}</p>
+                    <p className="text-sm font-medium text-[#1A237E]">{user?.fullName || user?.name}</p>
                     <p className="text-xs text-[#616161]">{user?.email}</p>
                   </div>
                   <div className="p-2">

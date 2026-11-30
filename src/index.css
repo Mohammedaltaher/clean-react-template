@@ -4,6 +4,10 @@
 @config '../tailwind.config.js';
 @plugin 'tailwindcss-animate';
 
+@theme {
+  --font-sans: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   :root {
     /* MyMawid Brand Colors */
@@ -68,8 +72,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Cairo', 'Noto Sans Arabic', 'Tajawal', sans-serif;
+    @apply bg-background font-sans text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }

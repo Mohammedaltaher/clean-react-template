@@ -11,6 +11,7 @@ interface AuthContextType {
   isLoading: boolean
   login: (credentials: LoginRequest) => Promise<void>
   register: (data: RegisterRequest) => Promise<void>
+  syncProfile: (profile: User) => void
   logout: () => void
   loginError: Error | null
   loginIsLoading: boolean
@@ -66,6 +67,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (credentials: LoginRequest) => startSession(await loginMutation.mutateAsync(credentials))
   const register = async (data: RegisterRequest) => startSession(await userService.register(data))
+  const syncProfile = (profile: User) => {
+    if (profile.id !== user?.id || !storage.getToken()) return
+    storage.setUser(JSON.stringify(profile))
+    setUser(profile)
+  }
 
   const logout = () => {
     storage.removeToken()
@@ -83,6 +89,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         login,
         register,
+        syncProfile,
         logout,
         loginError: loginMutation.error,
         loginIsLoading: loginMutation.isPending,

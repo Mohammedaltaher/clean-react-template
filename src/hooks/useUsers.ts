@@ -97,8 +97,9 @@ export const useUpdateUserProfile = (userId: string | undefined) => {
 
   return useMutation<User, Error, UpdateUserProfileRequest>({
     mutationFn: (data) => userService.updateUserProfile(data.id, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['current-user', userId] })
+    onSuccess: profile => {
+      queryClient.setQueryData(['current-user', userId], profile)
+      queryClient.invalidateQueries({ queryKey: ['users', profile.tenantId] })
     },
   })
 }

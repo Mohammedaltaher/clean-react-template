@@ -14,7 +14,7 @@ ARG VITE_API_BASE_URL
 RUN npm run build
 
 # 2) Runtime stage with Nginx
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
 
 # Copy custom nginx config
 COPY nginx.conf /etc/nginx/conf.d/default.conf

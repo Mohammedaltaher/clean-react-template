@@ -11,7 +11,7 @@ import type { UpdateUserProfileRequest } from '@/services/userService'
 
 export const UserProfilePage = () => {
   const { t, i18n } = useTranslation()
-  const { user: authUser } = useAuth()
+  const { user: authUser, syncProfile } = useAuth()
   const isArabic = i18n.language === 'ar'
 
   const [isEditing, setIsEditing] = useState(false)
@@ -83,7 +83,8 @@ export const UserProfilePage = () => {
     }
 
     updateMutation.mutate(updateData, {
-      onSuccess: () => {
+      onSuccess: profile => {
+        syncProfile(profile)
         setIsEditing(false)
       },
     })

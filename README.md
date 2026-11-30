@@ -47,7 +47,7 @@ Leave `VITE_API_BASE_URL` unset to run the examples with browser-local data.
 
 | Route | Example |
 | --- | --- |
-| `/sample` | Public [shadcn-admin](https://github.com/satnaing/shadcn-admin)-inspired dashboard with revenue filtering, keyboard search, and CSV export |
+| `/sample` | Public [shadcn-admin](https://github.com/satnaing/shadcn-admin) workspace with dashboards, Tasks, Users, Apps, Chats, and Settings. Sample changes are browser-local. |
 | `/login`, `/register` | Sign-in, registration, session restoration, and protected-route redirects |
 | `/dashboard` | Protected overview with sample metrics in demo mode |
 | `/dashboard/users` | Search, add, edit, activate, deactivate, and delete team members. Business owners can use this screen in demo mode. Staff are redirected to the overview. |

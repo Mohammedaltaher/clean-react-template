@@ -36,7 +36,7 @@ function AppRoutes() {
     <Routes>
       {/* Landing Page - No Layout */}
       <Route path="/" element={<LandingPage />} />
-      <Route path="/sample" element={<SampleDashboardPage />} />
+      <Route path="/sample/*" element={<SampleDashboardPage />} />
 
       {/* Auth Routes - No Layout for new auth pages */}
       <Route
