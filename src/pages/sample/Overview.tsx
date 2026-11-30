@@ -62,15 +62,19 @@ function RevenueChart({
 }) {
   return (
     <div
-      className="mt-6 grid grid-cols-[2.625rem_minmax(0,1fr)] gap-x-2"
+      className="mt-7 grid grid-cols-[2.625rem_minmax(0,1fr)] gap-x-2"
       aria-label="Monthly revenue chart"
     >
       <div
         aria-hidden="true"
-        className="flex h-[19.25rem] flex-col justify-between text-end text-xs text-neutral-500"
+        className="relative h-[19.25rem] text-end text-xs text-(--sa-muted-fg)"
       >
-        {[6000, 4500, 3000, 1500, 0].map(tick => (
-          <span key={tick} className="-translate-y-1/2">
+        {[6000, 4500, 3000, 1500, 0].map((tick, index) => (
+          <span
+            key={tick}
+            className="absolute end-0 -translate-y-1/2"
+            style={{ top: `${index * 25}%` }}
+          >
             ${tick}
           </span>
         ))}
@@ -88,7 +92,7 @@ function RevenueChart({
       </div>
       <div
         aria-hidden="true"
-        className="col-start-2 flex gap-[2%] pt-1 text-center text-xs text-neutral-500"
+        className="col-start-2 flex gap-[2%] pt-1 text-center text-xs text-(--sa-muted-fg)"
         dir="ltr"
       >
         {months.map(([month], index) => (
@@ -135,7 +139,7 @@ function RecentSales() {
         Recent Sales
       </h2>
       <p className="sample-muted">You made 265 sales this month.</p>
-      <ul className="mt-6 space-y-7">
+      <ul className="mt-5 space-y-7">
         {sales.map(([initials, name, email, amount]) => (
           <li key={email} className="flex min-w-0 items-center gap-4">
             <span
@@ -145,7 +149,7 @@ function RecentSales() {
               {initials}
             </span>
             <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2">
-              <div className="min-w-0">
+              <div className="min-w-0 leading-[21px]">
                 <p className="font-bold">{name}</p>
                 <p className="sample-muted break-all">{email}</p>
               </div>
@@ -206,13 +210,13 @@ export function Overview() {
         <button
           type="button"
           data-variant="primary"
-          className="sample-button"
+          className="sample-button min-w-[99px]"
           onClick={downloadRevenue}
         >
           Download
         </button>
       </div>
-      <div className="mt-2 max-w-full overflow-x-auto pb-1">
+      <div className="mt-3 max-w-full overflow-x-auto pb-1">
         <div
           role="tablist"
           aria-label="Dashboard views"
@@ -230,7 +234,7 @@ export function Overview() {
               onClick={() => setTab(name)}
               onKeyDown={event => changeTab(event, index)}
               className={cn(
-                'rounded-lg border border-transparent px-2.5 text-sm font-medium whitespace-nowrap',
+                'rounded-lg border border-transparent px-2.5 text-[15px] font-medium whitespace-nowrap',
                 tab === name
                   ? 'border-(--sa-border) bg-(--sa-field) shadow-xs'
                   : 'sample-muted hover:text-(--sa-fg)'
@@ -260,7 +264,7 @@ export function Overview() {
                     <Icon aria-hidden="true" className="sample-muted size-4" />
                   </div>
                   <div>
-                    <p className="text-2xl leading-tight font-extrabold tabular-nums">
+                    <p className="text-[26px] leading-tight font-extrabold tabular-nums">
                       {value}
                     </p>
                     <p className="sample-muted text-xs">{change}</p>

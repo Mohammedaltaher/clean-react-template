@@ -265,7 +265,7 @@ export function SampleDashboardPage() {
                 end
                 className="sample-nav-link"
                 title={label}
-                  data-active={isOverview && to === '/sample' ? true : undefined}
+                data-active={isOverview && to === '/sample' ? true : undefined}
                 onClick={() => setMobileOpen(false)}
               >
                 <Icon />
@@ -435,7 +435,7 @@ export function SampleDashboardPage() {
     <div className="sample-theme sample-page" {...portalTheme} lang="en">
       <a
         href="#sample-main"
-        className="sr-only z-50 rounded border bg-(--sa-bg) p-2 focus:not-sr-only focus:fixed focus:start-2 focus:top-2"
+        className="sr-only start-0 top-0 z-50 !m-0 rounded border bg-(--sa-bg) p-2 focus:not-sr-only focus:fixed focus:start-2 focus:top-2"
       >
         Skip to Main
       </a>

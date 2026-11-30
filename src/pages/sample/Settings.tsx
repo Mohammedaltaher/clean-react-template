@@ -98,7 +98,7 @@ function ProfileForm({
 
   return (
     <form
-      className="grid max-w-xl gap-6"
+      className="grid max-w-[35.25rem] gap-7"
       onSubmit={save}
       onChange={() => setSaved(false)}
     >
@@ -111,7 +111,8 @@ function ProfileForm({
           required
         />
         <span className="sample-muted font-normal">
-          This is your public display name.
+          This name appears on your profile and in the workspace menu. Choose a
+          name your teammates will recognize.
         </span>
       </label>
       <label className="grid gap-1 font-bold">
@@ -134,6 +135,9 @@ function ProfileForm({
           className="sample-field min-h-16 font-normal"
           defaultValue={profile.bio}
         />
+        <span className="sample-muted font-normal">
+          Add a short introduction for your profile.
+        </span>
       </label>
       <fieldset className="grid gap-2">
         <legend className="font-bold">URLs</legend>

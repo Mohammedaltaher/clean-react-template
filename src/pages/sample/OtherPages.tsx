@@ -6,6 +6,7 @@ import {
   ArrowUpAZ,
   ChevronDown,
   MessagesSquare,
+  Search,
   Send,
   SquarePen,
 } from 'lucide-react'
@@ -172,7 +173,10 @@ export function AppsPage() {
         {filtered.map(({ name, icon: Icon, description }) => {
           const active = connected.includes(name)
           return (
-            <article key={name} className="sample-card !rounded-xl !p-4">
+            <article
+              key={name}
+              className="sample-card min-h-[182px] !rounded-xl !p-4"
+            >
               <div className="mb-8 flex items-center justify-between gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-(--sa-muted)">
                   <Icon className="size-5" aria-hidden="true" />
@@ -180,7 +184,8 @@ export function AppsPage() {
                 <button
                   className="sample-button"
                   data-size="small"
-                  data-variant={active ? 'primary' : 'outline'}
+                  data-variant="outline"
+                  data-connected={active}
                   aria-label={`${active ? 'Disconnect' : 'Connect'} ${name}`}
                   aria-pressed={active}
                   onClick={() =>
@@ -296,13 +301,16 @@ export function ChatsPage({
             <SquarePen />
           </button>
         </div>
-        <input
-          className="sample-field"
-          placeholder="Search chat…"
-          aria-label="Search chats"
-          value={query}
-          onChange={event => setQuery(event.target.value)}
-        />
+        <div className="relative">
+          <Search className="sample-muted pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2" />
+          <input
+            className="sample-field !min-h-10 !ps-8"
+            placeholder="Search chat…"
+            aria-label="Search chats"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+          />
+        </div>
         <div className="mt-3">
           {visible.map(([name, preview, mine]) => (
             <div key={name} className="border-b border-(--sa-border) py-1">

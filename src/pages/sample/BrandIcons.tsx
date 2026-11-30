@@ -1,4 +1,4 @@
-// Adapted from satnaing/shadcn-admin. See LICENSE in this directory.
+// Adapted from satnaing/shadcn-admin. See public/licenses/shadcn-admin.txt.
 import { type SVGProps } from 'react'
 import { cn } from '@/utils/cn'
 
