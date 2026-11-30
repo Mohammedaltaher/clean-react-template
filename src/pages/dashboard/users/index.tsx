@@ -12,6 +12,7 @@ import { UserCard } from './components/UserCard'
 import { UserFormModal } from './components/UserFormModal'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { Input } from '@/components/ui/Input'
 import { Plus, Loader2, Users } from 'lucide-react'
 import type { User, CreateUserRequest, UpdateUserRequest } from '@/services/userService'
 
@@ -22,9 +23,14 @@ export const UsersPage = () => {
   const [editingUser, setEditingUser] = useState<User | null>(null)
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null)
   const [togglingUserId, setTogglingUserId] = useState<string | null>(null)
+  const [search, setSearch] = useState('')
 
   // Fetch users
-  const { data: users = [], isLoading } = useUsersByTenant(user?.tenantId)
+  const { data: users = [], isLoading, isError, refetch } = useUsersByTenant(user?.tenantId)
+  const term = search.trim().toLowerCase()
+  const matchingUsers = users.filter(member =>
+    member.fullName.toLowerCase().includes(term) || member.email.toLowerCase().includes(term),
+  )
 
   // Mutations
   const createMutation = useCreateUser(user?.tenantId)
@@ -33,11 +39,15 @@ export const UsersPage = () => {
   const toggleMutation = useToggleUserActive(user?.tenantId)
 
   const openCreateModal = () => {
+    createMutation.reset()
+    updateMutation.reset()
     setEditingUser(null)
     setIsModalOpen(true)
   }
 
   const openEditModal = (user: User) => {
+    createMutation.reset()
+    updateMutation.reset()
     setEditingUser(user)
     setIsModalOpen(true)
   }
@@ -63,6 +73,7 @@ export const UsersPage = () => {
   }
 
   const handleDelete = (userId: string) => {
+    if (!window.confirm(t('dashboard.users.confirmDelete'))) return
     setDeletingUserId(userId)
     deleteMutation.mutate(userId, {
       onSettled: () => setDeletingUserId(null),
@@ -102,7 +113,25 @@ export const UsersPage = () => {
         </Button>
       </div>
 
-      {users.length === 0 ? (
+      {isError && (
+        <div role="alert" className="flex items-center gap-3 rounded-md bg-red-50 p-4 text-red-800">
+          {t('dashboard.users.loadError')}
+          <Button variant="outline" onClick={() => refetch()}>{t('dashboard.users.retry')}</Button>
+        </div>
+      )}
+      {(deleteMutation.isError || toggleMutation.isError) && (
+        <p role="alert" className="rounded-md bg-red-50 p-4 text-red-800">{t('dashboard.users.actionError')}</p>
+      )}
+      {users.length > 0 && (
+        <Input
+          className="max-w-sm"
+          aria-label={t('dashboard.users.search')}
+          placeholder={t('dashboard.users.search')}
+          value={search}
+          onChange={event => setSearch(event.target.value)}
+        />
+      )}
+      {isError && users.length === 0 ? null : users.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Users className="mb-4 h-12 w-12 text-gray-400" />
@@ -114,9 +143,11 @@ export const UsersPage = () => {
             </Button>
           </CardContent>
         </Card>
+      ) : matchingUsers.length === 0 ? (
+        <p role="status" className="text-sm text-muted-foreground">{t('dashboard.users.noMatches')}</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {users.map((userItem) => (
+          {matchingUsers.map((userItem) => (
             <UserCard
               key={userItem.id}
               user={userItem}
@@ -125,6 +156,7 @@ export const UsersPage = () => {
               onToggleActive={(isActive) => handleToggleActive(userItem, isActive)}
               isDeleting={deletingUserId === userItem.id}
               isToggling={togglingUserId === userItem.id}
+              isCurrentUser={userItem.id === user?.id}
             />
           ))}
         </div>
@@ -133,6 +165,7 @@ export const UsersPage = () => {
       {/* User Form Modal */}
       <UserFormModal
         user={editingUser}
+        showPlatformAdmin={user?.role === 'PlatformAdmin'}
         tenantId={user?.tenantId || ''}
         open={isModalOpen}
         onClose={closeModal}

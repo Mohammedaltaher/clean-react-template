@@ -20,6 +20,7 @@
       "title": "Welcome to Your Application",
       "subtitle": "A modern, scalable React application template with authentication, dashboard, and internationalization built-in.",
       "getStarted": "Get Started",
+      "sampleDashboard": "View sample dashboard",
       "login": "Log In"
     },
     "features": {
@@ -48,7 +49,13 @@
       "copyright": "© 2025 Template. All rights reserved."
     }
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address does not match a page in this app."
+  },
   "auth": {
+    "demoCredentials": "Demo mode. Sign in with admin@example.test and demo-pass-123.",
+    "demoRegister": "Demo mode. Use fictional details. Sign in again with your email and demo-pass-123.",
     "login": {
       "title": "Welcome Back",
       "subtitle": "Sign in to your account",
@@ -93,6 +100,15 @@
   },
   "dashboard": {
     "dashboard": {
+      "demo": "Demo workspace",
+      "loading": "Loading dashboard metrics…",
+      "loadError": "Could not load dashboard metrics.",
+      "metrics": {
+        "appointments": "Appointments this month",
+        "revenue": "Revenue this month",
+        "clients": "Active clients",
+        "services": "Active services"
+      },
       "title": "Dashboard",
       "welcome": "Welcome back",
       "stats": {
@@ -133,11 +149,19 @@
       "title": "Users",
       "subtitle": "Manage team members and access",
       "addButton": "Add User",
+      "search": "Search by name or email",
+      "noMatches": "No users match your search.",
+      "loadError": "Could not load the user list.",
+      "actionError": "Could not change this user's access.",
+      "retry": "Try again",
+      "confirmDelete": "Delete this team member?",
       "empty": {
         "title": "No users yet",
         "description": "Get started by adding your first team member"
       },
       "card": {
+        "edit": "Edit user",
+        "delete": "Delete user",
         "lastLogin": "Last login",
         "activate": "Activate",
         "deactivate": "Deactivate"

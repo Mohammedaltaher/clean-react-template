@@ -1,10 +1,10 @@
 # Clean React Template
 
-A modern, production-ready React application template with authentication, dashboard, internationalization, and best practices built-in.
+A React admin starter with runnable browser demos and service adapters for connecting your backend.
 
 ## Features
 
-- ⚛️ **React 18** with TypeScript
+- ⚛️ **React 19** with TypeScript
 - 🎨 **Tailwind CSS** for styling
 - 🔐 **Authentication** system with JWT
 - 📊 **Dashboard** layout with sidebar navigation
@@ -19,19 +19,19 @@ A modern, production-ready React application template with authentication, dashb
 
 ### Prerequisites
 
-- Node.js 18+ and npm/yarn/pnpm
+- Node.js 22.13+ on the 22.x line, or Node.js 24 or later. CI and Docker use Node.js 24.
 
 ### Installation
 
 1. Clone the repository:
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Mohammedaltaher/clean-react-template.git
 cd clean-react-template
 ```
 
 2. Install dependencies:
 ```bash
-npm install
+npm ci
 ```
 
 3. Start the development server:
@@ -40,6 +40,45 @@ npm run dev
 ```
 
 4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Run the examples
+
+Leave `VITE_API_BASE_URL` unset to run the examples with browser-local data.
+
+| Route | Example |
+| --- | --- |
+| `/sample` | Public [shadcn-admin](https://github.com/satnaing/shadcn-admin)-inspired dashboard with revenue filtering, keyboard search, and CSV export |
+| `/login`, `/register` | Sign-in, registration, session restoration, and protected-route redirects |
+| `/dashboard` | Protected overview with sample metrics in demo mode |
+| `/dashboard/users` | Search, add, edit, activate, deactivate, and delete team members. Business owners can use this screen in demo mode. Staff are redirected to the overview. |
+| `/dashboard/profile` | View and edit the signed-in user's name, email, and phone |
+| Any unknown path | Localized page with a link back home |
+
+Sign in with **admin@example.test** and **demo-pass-123**. Registered and added demo accounts also use the shared demo password. Enter fictional information. Demo records are stored per browser and can be reset by clearing this site's storage.
+
+## Connect a backend
+
+Copy `.env.example` to `.env.local` and set `VITE_API_BASE_URL`. Restart Vite or rebuild for the setting to take effect. A configured API URL switches the app to real requests. For the Docker build, pass the same value with `--build-arg VITE_API_BASE_URL=https://your-api.example/api`.
+
+| API route | Frontend contract |
+| --- | --- |
+| `POST /users/login` | Accepts `email` and `password`. Returns a session with `token` and `userId`. |
+| `POST /users/register` | Example contract accepting `fullName`, `email`, and `password`. Returns the same session shape as login. Adapt it to your signup or invitation flow. |
+| `GET /users/{id}` | Returns the current user's profile after sign-in and when opening the profile page. |
+| `GET /users/tenant/{tenantId}` | Returns the tenant's user list. |
+| `POST /users`, `PUT /users/{id}`, `DELETE /users/{id}` | Create, update, and delete users. The update endpoint also handles profile edits and active status. |
+| `GET /dashboard/{tenantId}` | Returns the overview and revenue fields defined in `src/types/dashboard.ts`. |
+
+See the request and response types in [userService.ts](src/services/userService.ts) and [dashboard.ts](src/types/dashboard.ts).
+
+### Before using this in production
+
+- Implement server-side authentication, session expiry and revocation, password recovery, and tenant and role checks on every protected endpoint. The UI's demo role check only illustrates navigation.
+- Add persistent storage, data validation, and audit history for user and permission changes.
+- Replace demo metrics with data from the backend and add the domain workflows your product requires.
+- Add your product's terms, privacy, and support pages. Configure hosting, monitoring, and backups for the production services.
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) installs from the lockfile, runs lint, and builds on pushes and pull requests.
 
 ## Project Structure
 
@@ -106,7 +145,7 @@ theme: {
 
 ## Technology Stack
 
-- **React 18** - UI library
+- **React 19** - UI library
 - **TypeScript** - Type safety
 - **Vite** - Build tool
 - **React Router** - Routing
@@ -120,7 +159,7 @@ theme: {
 
 ### Authentication
 
-The app uses JWT-based authentication with:
+The app demonstrates bearer-token authentication with:
 - Login/Register pages
 - Protected routes
 - Auth context for global state
@@ -141,8 +180,8 @@ API calls are centralized in `src/services/`:
 ## Internationalization
 
 The template supports multiple languages:
-- English (default)
-- Arabic (RTL support)
+- Arabic (default, RTL)
+- English
 
 Add new languages by:
 1. Creating a new locale file in `src/i18n/locales/`

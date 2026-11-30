@@ -11,6 +11,7 @@ interface UserCardProps {
   onToggleActive: (isActive: boolean) => void
   isDeleting: boolean
   isToggling: boolean
+  isCurrentUser: boolean
 }
 
 export const UserCard = ({
@@ -20,6 +21,7 @@ export const UserCard = ({
   onToggleActive,
   isDeleting,
   isToggling,
+  isCurrentUser,
 }: UserCardProps) => {
   const { t } = useTranslation()
 
@@ -54,14 +56,15 @@ export const UserCard = ({
             </div>
           </div>
           <div className="flex gap-1">
-            <Button variant="ghost" size="icon" onClick={onEdit}>
+            <Button variant="ghost" size="icon" onClick={onEdit} aria-label={t('dashboard.users.card.edit')}>
               <Edit2 className="h-4 w-4" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
               onClick={onDelete}
-              disabled={isDeleting}
+              aria-label={t('dashboard.users.card.delete')}
+              disabled={isDeleting || isCurrentUser}
             >
               {isDeleting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -96,7 +99,7 @@ export const UserCard = ({
             variant="outline"
             size="sm"
             onClick={() => onToggleActive(!user.isActive)}
-            disabled={isToggling}
+            disabled={isToggling || isCurrentUser}
             className="w-full"
           >
             {user.isActive ? t('dashboard.users.card.deactivate') : t('dashboard.users.card.activate')}

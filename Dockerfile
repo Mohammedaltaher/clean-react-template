@@ -1,7 +1,7 @@
 # Multi-stage build for Vite React app
 
 # 1) Build stage
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 # Install dependencies first (better layer cache)
@@ -10,6 +10,7 @@ RUN npm ci --no-audit --no-fund
 
 # Copy the rest and build
 COPY . .
+ARG VITE_API_BASE_URL
 RUN npm run build
 
 # 2) Runtime stage with Nginx

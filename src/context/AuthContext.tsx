@@ -1,13 +1,16 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { storage } from '@/utils/storage'
-import { User, LoginRequest } from '@/services/userService'
+import { userService, type User, type LoginRequest, type LoginResponse, type RegisterRequest } from '@/services/userService'
 import { useLogin } from '@/hooks/useAuth'
+import { isDemoMode } from '@/services/api'
+import { useQueryClient } from '@tanstack/react-query'
 
 interface AuthContextType {
   user: User | null
   isAuthenticated: boolean
   isLoading: boolean
   login: (credentials: LoginRequest) => Promise<void>
+  register: (data: RegisterRequest) => Promise<void>
   logout: () => void
   loginError: Error | null
   loginIsLoading: boolean
@@ -21,13 +24,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Use React Query for login mutation
   const loginMutation = useLogin()
+  const queryClient = useQueryClient()
 
   useEffect(() => {
-    const initAuth = async () => {
+    const initAuth = () => {
       const token = storage.getToken()
       const savedUser = storage.getUser()
 
-      if (token && savedUser) {
+      if (token && savedUser && !token.startsWith('mock-jwt-token-') && token.startsWith('demo:') === isDemoMode) {
         try {
           setUser(JSON.parse(savedUser))
         } catch (error) {
@@ -35,6 +39,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           storage.removeToken()
           storage.removeUser()
         }
+      } else if (token || savedUser) {
+        storage.removeToken()
+        storage.removeUser()
       }
       setIsLoading(false)
     }
@@ -42,40 +49,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     initAuth()
   }, [])
 
-  const login = async (credentials: LoginRequest) => {
+  const startSession = async ({ token, userId }: LoginResponse) => {
+    queryClient.clear()
     try {
-      // API call commented out - allowing login without API check
-      // const response = await loginMutation.mutateAsync(credentials)
-      // storage.setToken(response.token)
-
-      // Mock response for development - bypass API
-      const mockToken = 'mock-jwt-token-' + Date.now()
-      storage.setToken(mockToken)
-
-      // Create mock user from credentials
-      const user: User = {
-        id: 'mock-user-id',
-        email: credentials.email,
-        name: credentials.email.split('@')[0], // Use email prefix as name
-        createdAt: new Date().toISOString(),
-        fullName: credentials.email.split('@')[0],
-        isActive: true,
-        tenantId: 'mock-tenant-id',
-        role: 'BusinessOwner',
-      }
-
-      storage.setUser(JSON.stringify(user))
-      setUser(user)
+      storage.setToken(token)
+      const profile = await userService.getCurrentUser(userId)
+      storage.setUser(JSON.stringify(profile))
+      queryClient.setQueryData(['current-user', profile.id], profile)
+      setUser(profile)
     } catch (error) {
+      storage.removeToken()
+      storage.removeUser()
       throw error
     }
   }
+
+  const login = async (credentials: LoginRequest) => startSession(await loginMutation.mutateAsync(credentials))
+  const register = async (data: RegisterRequest) => startSession(await userService.register(data))
 
   const logout = () => {
     storage.removeToken()
     storage.removeUser()
     setUser(null)
-    loginMutation.reset() // Reset login mutation state
+    loginMutation.reset()
+    queryClient.clear()
   }
 
   return (
@@ -85,6 +82,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAuthenticated: !!user,
         isLoading,
         login,
+        register,
         logout,
         loginError: loginMutation.error,
         loginIsLoading: loginMutation.isPending,

@@ -17,6 +17,7 @@ import type { User, CreateUserRequest, UpdateUserRequest } from '@/services/user
 
 interface UserFormModalProps {
   user: User | null
+  showPlatformAdmin: boolean
   tenantId: string
   open: boolean
   onClose: () => void
@@ -27,6 +28,7 @@ interface UserFormModalProps {
 
 export const UserFormModal = ({
   user,
+  showPlatformAdmin,
   tenantId,
   open,
   onClose,
@@ -241,7 +243,9 @@ export const UserFormModal = ({
             >
               <option value="Staff">{t('dashboard.users.roles.Staff')}</option>
               <option value="BusinessOwner">{t('dashboard.users.roles.BusinessOwner')}</option>
-              <option value="PlatformAdmin">{t('dashboard.users.roles.PlatformAdmin')}</option>
+              {(showPlatformAdmin || user?.role === 'PlatformAdmin') && (
+                <option value="PlatformAdmin">{t('dashboard.users.roles.PlatformAdmin')}</option>
+              )}
             </select>
           </div>
 

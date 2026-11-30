@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '@/context/AuthContext';
+import { isDemoMode } from '@/services/api';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -8,6 +10,7 @@ import { UserPlus, Mail, Lock, User, LayoutDashboard } from 'lucide-react';
 
 export const RegisterPage = () => {
   const { t } = useTranslation();
+  const { register } = useAuth();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -44,10 +47,9 @@ export const RegisterPage = () => {
     setIsLoading(true);
 
     try {
-      // TODO: Implement registration API call
-      // For now, navigate to dashboard
+      await register({ fullName: formData.name, email: formData.email, password: formData.password });
       navigate('/dashboard');
-    } catch (err) {
+    } catch {
       setError(t('auth.register.error'));
     } finally {
       setIsLoading(false);
@@ -76,6 +78,7 @@ export const RegisterPage = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {isDemoMode && <p className="mb-4 rounded-md bg-slate-100 p-3 text-sm">{t('auth.demoRegister')}</p>}
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name Field */}
               <div className="space-y-2">
@@ -159,22 +162,10 @@ export const RegisterPage = () => {
 
               {/* Error Message */}
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
                   {error}
                 </div>
               )}
-
-              {/* Terms */}
-              <div className="text-xs text-secondary-text">
-                {t('auth.register.termsText')}{' '}
-                <Link to="/terms" className="text-teal-blue hover:text-teal-blue/80">
-                  {t('auth.register.terms')}
-                </Link>{' '}
-                {t('auth.register.and')}{' '}
-                <Link to="/privacy" className="text-teal-blue hover:text-teal-blue/80">
-                  {t('auth.register.privacy')}
-                </Link>
-              </div>
 
               {/* Submit Button */}
               <Button

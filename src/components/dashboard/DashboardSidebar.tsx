@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+import { isDemoMode } from '@/services/api'
 
 interface DashboardSidebarProps {
   isOpen: boolean
@@ -16,7 +17,7 @@ interface DashboardSidebarProps {
 
 export const DashboardSidebar = ({ isOpen, onClose }: DashboardSidebarProps) => {
   const { t, i18n } = useTranslation()
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
   const isRtl = i18n.language === 'ar'
 
   const navItems = [
@@ -30,7 +31,7 @@ export const DashboardSidebar = ({ isOpen, onClose }: DashboardSidebarProps) => 
       label: t('dashboard.nav.users'),
       path: '/dashboard/users',
     },
-  ]
+  ].filter(item => item.path !== '/dashboard/users' || !isDemoMode || user?.role !== 'Staff')
 
   const bottomNavItems = [
    

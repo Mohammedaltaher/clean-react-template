@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
+import { isDemoMode } from '@/services/api'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -14,41 +15,22 @@ export const LoginPage = () => {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const { login } = useAuth()
-  // API check commented out - loginIsLoading and loginError not needed
-  // const { login, loginIsLoading, loginError } = useAuth()
   const navigate = useNavigate()
 
-  // Handle login error from React Query
-  // Commented out since API check is disabled
-  // useEffect(() => {
-  //   if (loginError) {
-  //     const err = loginError as any
-  //     if (err.response?.status === 401) {
-  //       setError('Invalid email or password. Please try again.')
-  //     } else if (err.response?.data?.message) {
-  //       setError(err.response.data.message)
-  //     } else if (err.message) {
-  //       setError(err.message)
-  //     } else {
-  //       setError('An error occurred during login. Please try again.')
-  //     }
-  //   }
-  // }, [loginError])
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault()
     setError('')
+    setIsSubmitting(true)
 
     try {
-      // API check commented out - login works without API
       await login({ email, password })
-      // Only navigate if login succeeds
       navigate('/dashboard')
-    } catch (err) {
-      // Error handling commented out since API is bypassed
-      // Error is already handled by useEffect
-      setError('An error occurred during login. Please try again.')
+    } catch {
+      setError(t('auth.login.error'))
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -76,6 +58,7 @@ export const LoginPage = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {isDemoMode && <p className="mb-4 rounded-md bg-slate-100 p-3 text-sm">{t('auth.demoCredentials')}</p>}
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email Field */}
               <div className="space-y-2">
@@ -92,7 +75,7 @@ export const LoginPage = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     className="pl-10"
                     required
-                    // disabled={loginIsLoading} // Commented out since API is bypassed
+                    disabled={isSubmitting}
                   />
                 </div>
               </div>
@@ -112,24 +95,14 @@ export const LoginPage = () => {
                     onChange={(e) => setPassword(e.target.value)}
                     className="pl-10"
                     required
-                    // disabled={loginIsLoading} // Commented out since API is bypassed
+                    disabled={isSubmitting}
                   />
                 </div>
               </div>
 
-              {/* Forgot Password */}
-              <div className="flex justify-end">
-                <Link
-                  to="/forgot-password"
-                  className="text-sm text-[#009688] transition hover:text-[#00796B]"
-                >
-                  {t('auth.login.forgotPassword')}
-                </Link>
-              </div>
-
               {/* Error Message */}
               {error && (
-                <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+                <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3">
                   <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" />
                   <p className="text-sm text-red-700">{error}</p>
                 </div>
@@ -139,24 +112,10 @@ export const LoginPage = () => {
               <Button
                 type="submit"
                 className="w-full gap-2 bg-[#009688] py-6 text-white hover:bg-[#00796B]"
-                // disabled={loginIsLoading} // Commented out since API is bypassed
+                disabled={isSubmitting}
               >
-                {/* Loading state commented out since API is bypassed */}
-                {/* {loginIsLoading ? (
-                  <>
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    {t('auth.login.loggingIn')}
-                  </>
-                ) : (
-                  <>
-                    <LogIn className="h-5 w-5" />
-                    {t('auth.login.loginButton')}
-                  </>
-                )} */}
-                <>
-                  <LogIn className="h-5 w-5" />
-                  {t('auth.login.loginButton')}
-                </>
+                <LogIn className="h-5 w-5" />
+                {t(isSubmitting ? 'auth.login.loggingIn' : 'auth.login.loginButton')}
               </Button>
             </form>
 

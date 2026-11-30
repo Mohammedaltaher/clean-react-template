@@ -17,14 +17,13 @@ i18n
         translation: arTranslations,
       },
     },
-    lng: 'ar', // Set Arabic as default language
     fallbackLng: 'ar',
     supportedLngs: ['en', 'ar'],
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'],
       caches: ['localStorage'],
     },
   });

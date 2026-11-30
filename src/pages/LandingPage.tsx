@@ -56,6 +56,12 @@ export default function LandingPage() {
                 </Button>
               </Link>
             </div>
+            <Button asChild variant="link" className="mt-4 text-teal-blue">
+              <Link to="/sample">
+                {t('landingPage.hero.sampleDashboard')}
+                <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
