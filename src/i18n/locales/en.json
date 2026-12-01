@@ -103,6 +103,13 @@
       "demo": "Demo workspace",
       "loading": "Loading dashboard metrics…",
       "loadError": "Could not load dashboard metrics.",
+      "activity": {
+        "revenue": "Revenue overview",
+        "appointments": "Appointment activity",
+        "today": "Today",
+        "week": "This week",
+        "month": "This month"
+      },
       "metrics": {
         "appointments": "Appointments this month",
         "revenue": "Revenue this month",
@@ -128,6 +135,7 @@
       }
     },
     "nav": {
+      "workspace": "Workspace",
       "dashboard": "Dashboard",
       "users": "Users",
       "settings": "Settings",
@@ -135,6 +143,12 @@
       "logout": "Logout"
     },
     "header": {
+      "navigationDescription": "Choose a page in the control panel.",
+      "shortcuts": "Control panel shortcuts",
+      "language": "Switch language",
+      "search": "Search pages",
+      "searchDescription": "Find a page in the control panel.",
+      "noResults": "No matching pages.",
       "menu": "Menu",
       "notifications": "Notifications",
       "profile": "Profile"

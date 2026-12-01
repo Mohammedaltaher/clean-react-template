@@ -1,157 +1,146 @@
-import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router-dom'
+﻿import { useTranslation } from 'react-i18next'
+import { Link, NavLink } from 'react-router-dom'
+import { LayoutDashboard, LogOut, User } from 'lucide-react'
 import {
-  LayoutDashboard,
-  Users,
-  User,
-  LogOut,
-  X,
-} from 'lucide-react'
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '@/components/ui/Dialog'
 import { useAuth } from '@/context/AuthContext'
-import { isDemoMode } from '@/services/api'
+import { useDashboardNavigation } from '@/hooks/useDashboardNavigation'
+import { cn } from '@/utils/cn'
 
 interface DashboardSidebarProps {
-  isOpen: boolean
-  onClose: () => void
+  collapsed: boolean
+  onNavigate: () => void
 }
 
-export const DashboardSidebar = ({ isOpen, onClose }: DashboardSidebarProps) => {
-  const { t, i18n } = useTranslation()
+function SidebarContent({ collapsed, onNavigate }: DashboardSidebarProps) {
+  const { t } = useTranslation()
   const { logout, user } = useAuth()
-  const isRtl = i18n.language === 'ar'
-
-  const navItems = [
-    {
-      icon: LayoutDashboard,
-      label: t('dashboard.nav.dashboard'),
-      path: '/dashboard',
-    },
-    {
-      icon: Users,
-      label: t('dashboard.nav.users'),
-      path: '/dashboard/users',
-    },
-  ].filter(item => item.path !== '/dashboard/users' || !isDemoMode || user?.role !== 'Staff')
-
-  const bottomNavItems = [
-   
-    {
-      icon: User,
-      label: t('dashboard.nav.profile'),
-      path: '/dashboard/profile',
-    },
-  ]
-
-  const handleLogout = () => {
-    logout()
-    onClose()
-  }
+  const navigation = useDashboardNavigation()
+  const row =
+    'flex min-h-9 items-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors'
+  const name = user?.fullName || user?.name
 
   return (
     <>
-      {/* Mobile Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
-          onClick={onClose}
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed top-0 z-50 h-full w-64 border-r bg-white transition-transform duration-300 lg:sticky lg:translate-x-0
-          ${isRtl ? 'right-0' : 'left-0'}
-          ${isOpen ? 'translate-x-0' : isRtl ? 'translate-x-full' : '-translate-x-full'}
-        `}
-        style={{ top: 0, height: '100vh' }}
+      <Link
+        to="/dashboard"
+        onClick={onNavigate}
+        className={cn(
+          row,
+          'mb-5 text-deep-navy',
+          collapsed && 'justify-center px-0'
+        )}
+        title={t('common.appName')}
       >
-        {/* Sidebar Header */}
-        <div className="flex h-16 items-center justify-between border-b px-4">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#009688]">
-              <LayoutDashboard className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-xl font-bold text-[#1A237E]">{t('common.appName')}</span>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[#F5F5F5] lg:hidden"
-            aria-label="Close menu"
-          >
-            <X className="h-5 w-5 text-[#616161]" />
-          </button>
-        </div>
-
-        {/* Sidebar Content */}
-        <div className="flex h-[calc(100vh-4rem)] flex-col">
-          {/* Main Navigation */}
-          <nav className="flex-1 space-y-1 overflow-y-auto p-4">
-            {navItems.map((item) => {
-              const Icon = item.icon
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === '/dashboard'}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-[#009688] text-white'
-                        : 'text-[#616161] hover:bg-[#F5F5F5] hover:text-[#1A237E]'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <Icon className={`h-5 w-5 ${isActive ? 'text-white' : 'text-[#616161]'}`} />
-                      <span>{item.label}</span>
-                    </>
-                  )}
-                </NavLink>
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-teal-blue text-white">
+          <LayoutDashboard className="size-4" aria-hidden="true" />
+        </span>
+        <span className={collapsed ? 'sr-only' : 'truncate font-bold'}>
+          {t('common.appName')}
+        </span>
+      </Link>
+      <nav aria-label={t('dashboard.nav.workspace')} className="space-y-1">
+        {!collapsed && (
+          <p className="px-2 pb-1 text-xs font-semibold text-secondary-text">
+            {t('dashboard.nav.workspace')}
+          </p>
+        )}
+        {navigation.map(({ path, label, icon: Icon }) => (
+          <NavLink
+            key={path}
+            to={path}
+            end
+            onClick={onNavigate}
+            title={collapsed ? label : undefined}
+            className={({ isActive }) =>
+              cn(
+                row,
+                collapsed && 'justify-center px-0',
+                isActive
+                  ? 'bg-teal-blue/10 font-bold text-teal-blue'
+                  : 'text-deep-navy hover:bg-teal-blue/5'
               )
-            })}
-          </nav>
-
-          {/* Bottom Navigation */}
-          <div className="border-t p-4">
-            <div className="space-y-1">
-              {bottomNavItems.map((item) => {
-                const Icon = item.icon
-                return (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    onClick={onClose}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-[#009688] text-white'
-                          : 'text-[#616161] hover:bg-[#F5F5F5] hover:text-[#1A237E]'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <Icon className={`h-5 w-5 ${isActive ? 'text-white' : 'text-[#616161]'}`} />
-                        <span>{item.label}</span>
-                      </>
-                    )}
-                  </NavLink>
-                )
-              })}
-              <button
-                onClick={handleLogout}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#616161] transition-colors hover:bg-[#F5F5F5] hover:text-[#1A237E]"
-              >
-                <LogOut className="h-5 w-5 text-[#616161]" />
-                <span>{t('dashboard.nav.logout')}</span>
-              </button>
+            }
+          >
+            <Icon className="size-4 shrink-0" aria-hidden="true" />
+            <span className={collapsed ? 'sr-only' : undefined}>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
+      <div className="mt-auto space-y-1 border-t pt-3">
+        {!collapsed && (
+          <div className="flex min-w-0 items-center gap-2 px-2 py-2">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-teal-blue/10 text-teal-blue">
+              <User className="size-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-deep-navy">
+                {name}
+              </p>
+              <p className="truncate text-xs text-secondary-text" dir="auto">
+                {user?.email}
+              </p>
             </div>
           </div>
-        </div>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            logout()
+            onNavigate()
+          }}
+          title={collapsed ? t('dashboard.nav.logout') : undefined}
+          className={cn(
+            row,
+            'w-full text-deep-navy hover:bg-teal-blue/5',
+            collapsed && 'justify-center px-0'
+          )}
+        >
+          <LogOut
+            className="size-4 shrink-0 rtl:rotate-180"
+            aria-hidden="true"
+          />
+          <span className={collapsed ? 'sr-only' : undefined}>
+            {t('dashboard.nav.logout')}
+          </span>
+        </button>
+      </div>
+    </>
+  )
+}
+
+export function DashboardSidebar({
+  collapsed,
+  onNavigate,
+}: DashboardSidebarProps) {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <>
+      <aside
+        id="dashboard-sidebar"
+        className={cn(
+          'sticky top-0 hidden h-svh shrink-0 flex-col overflow-y-auto p-4 md:flex',
+          collapsed ? 'w-14 px-2' : 'w-56 lg:w-64'
+        )}
+      >
+        <SidebarContent collapsed={collapsed} onNavigate={onNavigate} />
       </aside>
+      <DialogContent
+        dir={i18n.dir()}
+        className="!inset-y-0 !start-0 !end-auto w-64 max-w-[calc(100vw-2rem)] !translate-none flex flex-col gap-0 overflow-y-auto rounded-none border-y-0 border-s-0 !animate-none px-4 pt-12 pb-4 md:hidden"
+      >
+        <DialogTitle className="sr-only">
+          {t('dashboard.nav.workspace')}
+        </DialogTitle>
+        <DialogDescription className="sr-only">
+          {t('dashboard.header.navigationDescription')}
+        </DialogDescription>
+        <SidebarContent collapsed={false} onNavigate={onNavigate} />
+      </DialogContent>
     </>
   )
 }
